@@ -10,7 +10,7 @@ def levenshtein(s1, s2, normalize=False):
     if len(s1) < len(s2):
         return levenshtein(s2, s1, normalize)
     if not s2:
-        return len(s1)
+        return 1.0 if normalize and s1 else len(s1)
 
     previous_row = range(len(s2) + 1)
     for i, c1 in enumerate(s1):
