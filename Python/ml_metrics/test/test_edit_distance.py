@@ -29,6 +29,9 @@ class TestEditDistance(unittest.TestCase):
         self.assertEqual(metrics.levenshtein([3,3,4], [4,1,4,3]), 3)
 
     def test_levenshtein_normalized(self):
+        self.assertEqual(metrics.levenshtein("abc", "", True), 1.0)
+        self.assertEqual(metrics.levenshtein("", "abc", True), 1.0)
+        self.assertEqual(metrics.levenshtein("", "", True), 0)
         self.assertEqual(metrics.levenshtein("intention", "execution", True), 5/9)
         self.assertEqual(metrics.levenshtein("sitting", "kitten", normalize=True), 3/7)
         self.assertEqual(metrics.levenshtein("Saturday", "Sunday", True), 3/8)
